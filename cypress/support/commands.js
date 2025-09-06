@@ -23,3 +23,13 @@
 //
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+
+Cypress.Commands.add("getDataCy", (selector) =>
+  cy.get(`[data-cy="${selector}"]`)
+);
+
+Cypress.Commands.add(
+  "fillData",
+  (selector, value) => cy.getDataCy(selector).type(value)
+  
+);
